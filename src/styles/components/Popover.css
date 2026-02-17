@@ -1,0 +1,78 @@
+/* Popover Styles */
+
+.popover-content {
+    z-index: 50;
+    width: 18rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--background-elevated);
+    padding: 1rem;
+    color: var(--foreground);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    outline: none;
+}
+
+/* Animations */
+.popover-content[data-state='open'] {
+    animation: fadeIn 0.15s ease-out, zoomIn 0.15s ease-out;
+}
+
+.popover-content[data-state='closed'] {
+    animation: fadeOut 0.1s ease-in, zoomOut 0.1s ease-in;
+}
+
+.popover-content[data-side='bottom'] {
+    animation-name: slideUp;
+}
+
+.popover-content[data-side='left'] {
+    animation-name: slideRight;
+}
+
+.popover-content[data-side='right'] {
+    animation-name: slideLeft;
+}
+
+.popover-content[data-side='top'] {
+    animation-name: slideDown;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.95);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes zoomOut {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(0.95);
+    }
+}

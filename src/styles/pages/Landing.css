@@ -1,0 +1,131 @@
+/* Landing Page Styles */
+
+.landing-container {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background);
+    font-family: var(--font-sans);
+}
+
+.landing-main {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 48rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8rem 4rem;
+    background-color: var(--background);
+}
+
+@media (min-width: 640px) {
+    .landing-main {
+        align-items: flex-start;
+    }
+}
+
+.landing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .landing-content {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+.landing-title {
+    max-width: 20rem;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 2.5rem;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+}
+
+.landing-text {
+    max-width: 28rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: var(--foreground-muted);
+}
+
+.landing-link {
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+.landing-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+@media (min-width: 640px) {
+    .landing-buttons {
+        flex-direction: row;
+    }
+}
+
+.landing-btn-deploy {
+    display: flex;
+    height: 3rem;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--foreground);
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    color: var(--background);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+@media (min-width: 768px) {
+    .landing-btn-deploy {
+        width: 158px;
+    }
+}
+
+.landing-btn-deploy:hover {
+    background-color: #383838;
+}
+
+.landing-btn-docs {
+    display: flex;
+    height: 3rem;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+@media (min-width: 768px) {
+    .landing-btn-docs {
+        width: 158px;
+    }
+}
+
+.landing-btn-docs:hover {
+    border-color: transparent;
+    background-color: rgba(0, 0, 0, 0.04);
+}

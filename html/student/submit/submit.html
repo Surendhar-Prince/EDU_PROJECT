@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Assignment - Apex Academic Intelligence</title>
+    <link rel="stylesheet" href="../../../src/app/globals.css">
+    <link rel="stylesheet" href="../../../src/styles/components/Sidebar.css">
+    <link rel="stylesheet" href="../../../src/styles/components/StatusBadge.css">
+    <link rel="stylesheet" href="../../../src/styles/components/Button.css">
+    <script type="module" src="../../js/submit-assignment.js"></script>
+</head>
+<body>
+    <div class="min-h-screen bg-[var(--background)]">
+        <div id="sidebar-container"></div>
+        <main class="pl-64">
+            <div class="flex flex-col h-[calc(100vh-64px)]">
+                <div class="h-16 border-b border-[var(--border)] px-6 flex items-center justify-between bg-[var(--background)]">
+                    <div class="flex items-center gap-4">
+                        <h1 id="assignmentTitle" class="text-lg font-semibold"></h1>
+                        <div id="statusBadge"></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="deadlineText" class="text-sm text-[var(--foreground-muted)]"></span>
+                        <button id="submitBtn" class="btn btn--default" disabled>
+                            Submit Work
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex overflow-hidden">
+                    <!-- Left Panel: Description -->
+                    <div class="w-1/2 overflow-y-auto border-r border-[var(--border)] p-6 bg-[var(--background)]">
+                        <div class="prose prose-invert max-w-none">
+                            <h3 class="text-[var(--foreground)] mt-0">Instructions</h3>
+                            <p id="description" class="whitespace-pre-wrap text-[var(--foreground-muted)]"></p>
+
+                            <h3 class="text-[var(--foreground)]">Rubric</h3>
+                            <div id="rubric-container" class="space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Work Area -->
+                    <div class="w-1/2 flex flex-col bg-[#1e1e1e]">
+                        <div id="codeEditorContainer" style="display: none;">
+                            <textarea
+                                id="codeEditor"
+                                class="w-full h-full p-4 bg-[#1e1e1e] text-gray-300 font-mono text-sm resize-none outline-none"
+                                placeholder="Write your code here..."
+                            ></textarea>
+                        </div>
+                        <div id="fileUploadContainer" class="flex-1 flex flex-col items-center justify-center p-8 border-2 border-dashed border-[var(--border)] m-8 rounded-xl bg-[var(--card)] text-[var(--foreground-muted)]" style="display: none;">
+                            <svg class="w-12 h-12 mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            <p class="mb-4">Drag and drop your file here, or click to browse</p>
+                            <input
+                                type="file"
+                                id="fileInput"
+                                class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[var(--primary)] file:text-white hover:file:bg-[var(--primary-hover)]"
+                            />
+                            <div id="fileName" class="mt-4 flex items-center gap-2 text-[var(--success)]" style="display: none;">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Area -->
+                        <div id="messageContainer" class="p-4 border-t border-[var(--border)]" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

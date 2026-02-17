@@ -1,0 +1,132 @@
+/* Button Component Styles */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    /* default border */
+    cursor: pointer;
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+
+.btn:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.btn svg {
+    pointer-events: none;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+/* Variants */
+.btn--default {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn--default:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.btn--destructive {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn--destructive:hover {
+    background-color: var(--destructive-hover);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn--success {
+    background-color: var(--success);
+    color: var(--success-foreground);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn--success:hover {
+    background-color: var(--success-hover);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn--outline {
+    background-color: transparent;
+    border-color: var(--border);
+}
+
+.btn--outline:hover {
+    background-color: var(--card-hover);
+    border-color: var(--border-hover);
+}
+
+.btn--secondary {
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn--secondary:hover {
+    background-color: var(--secondary-hover);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn--ghost:hover {
+    background-color: var(--card-hover);
+    color: var(--foreground);
+}
+
+.btn--link {
+    color: var(--secondary);
+    text-decoration: none;
+    text-underline-offset: 4px;
+}
+
+.btn--link:hover {
+    text-decoration: underline;
+}
+
+/* Sizes */
+.btn--default-size {
+    height: 2.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.btn--sm {
+    height: 2rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-size: 0.75rem;
+    border-radius: var(--radius-md);
+}
+
+.btn--lg {
+    height: 2.75rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+}
+
+.btn--icon {
+    height: 2.5rem;
+    width: 2.5rem;
+    padding: 0;
+}

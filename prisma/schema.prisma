@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  STAFF
+  HOD
+}
+
+enum AssignmentType {
+  LAB_CODING
+  THEORY_WRITTEN
+  PROJECT_BUILD
+  PLACEMENT_PREP
+}
+
+enum AlertSeverity {
+  CRITICAL
+  WARNING
+  POSITIVE
+}
+
+enum SubmissionStatus {
+  PENDING
+  EVALUATING
+  GRADED
+  LATE
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  password      String
+  name          String
+  role          Role
+  regNumber     String?        @unique
+  batch         String?
+  department    String?
+  xp            Int            @default(0)
+  level         Int            @default(1)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  assignments   Assignment[]   @relation("CreatedBy")
+  submissions   Submission[]
+  evaluations   Evaluation[]
+  alerts        Alert[]
+}
+
+model Assignment {
+  id               String           @id @default(cuid())
+  title            String
+  description      String           @db.Text
+  type             AssignmentType
+  deadline         DateTime
+  rubric           Json             // [{criteria, weight, maxScore}]
+  testCases        Json?            // [{input, output, points}]
+  modelAnswer      String?          @db.Text
+  allowedFileTypes String[]
+  maxFileSize      Int              @default(10485760) // 10MB
+  createdById      String
+  createdBy        User             @relation("CreatedBy", fields: [createdById], references: [id])
+  batch            String
+  isActive         Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  submissions      Submission[]
+
+  @@index([batch])
+  @@index([createdById])
+}
+
+model Submission {
+  id              String           @id @default(cuid())
+  assignmentId    String
+  assignment      Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId       String
+  student         User             @relation(fields: [studentId], references: [id])
+  fileUrl         String?
+  codeContent     String?          @db.Text
+  status          SubmissionStatus @default(PENDING)
+  aiScore         Float?
+  manualScore     Float?
+  finalScore      Float?
+  plagiarismScore Float?
+  isPlagiarized   Boolean          @default(false)
+  metadata        Json?            // {executionTime, memoryUsed, testsPassed, testsTotal}
+  isLate          Boolean          @default(false)
+  submittedAt     DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  feedback        String?          @db.Text
+
+  evaluation      Evaluation?
+
+  @@unique([assignmentId, studentId])
+  @@index([assignmentId])
+  @@index([studentId])
+}
+
+model Evaluation {
+  id            String     @id @default(cuid())
+  submissionId  String     @unique
+  submission    Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  evaluatorId   String
+  evaluator     User       @relation(fields: [evaluatorId], references: [id])
+  rubricScores  Json       // {logic: 10, style: 8, efficiency: 7}
+  feedbackText  String?    @db.Text
+  gradedAt      DateTime   @default(now())
+
+  @@index([evaluatorId])
+}
+
+model Alert {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  severity    AlertSeverity
+  type        String        // "ATTENDANCE_LOW", "SCORE_DROP", "PLAGIARISM_DETECTED"
+  message     String
+  metadata    Json?
+  isResolved  Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+
+  @@index([userId])
+  @@index([severity])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // "GRADE_READY", "NEW_ASSIGNMENT", "RANK_CHANGE", "DEADLINE_REMINDER"
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+}

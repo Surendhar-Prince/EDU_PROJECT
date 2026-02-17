@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - Apex Academic Intelligence</title>
+    <link rel="stylesheet" href="../../src/app/globals.css">
+    <link rel="stylesheet" href="../../src/styles/components/TopBar.css">
+    <link rel="stylesheet" href="../../src/styles/components/Sidebar.css">
+    <link rel="stylesheet" href="../../src/styles/components/MetricCard.css">
+    <link rel="stylesheet" href="../../src/styles/components/StatusBadge.css">
+    <link rel="stylesheet" href="../../src/styles/pages/StaffDashboard.css">
+    <script type="module" src="../js/staff-dashboard.js"></script>
+</head>
+<body>
+    <div class="min-h-screen bg-[var(--background)]">
+        <div id="sidebar-container"></div>
+        <main class="pl-64">
+            <div id="topbar-container"></div>
+            <div class="dashboard-container">
+                <!-- Metrics -->
+                <div class="dashboard-metrics-grid" id="metrics-container"></div>
+
+                <!-- Two Column Layout -->
+                <div class="dashboard-content-grid">
+                    <!-- Grading Queue -->
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">Grading Queue</h2>
+                            <a href="/staff/grading.html" class="dashboard-card-link">
+                                View all
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="dashboard-list" id="grading-queue-list">
+                            <div class="dashboard-empty-state">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- My Assignments -->
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">My Assignments</h2>
+                            <a href="/staff/assignments/create.html" class="dashboard-card-link dashboard-card-link-primary">
+                                Create New
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="dashboard-list" id="assignments-list">
+                            <div class="dashboard-empty-state">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

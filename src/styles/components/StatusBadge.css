@@ -1,0 +1,45 @@
+/* StatusBadge Component Styles */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-badge--pending {
+    background: var(--border);
+    color: var(--foreground-muted);
+}
+
+.status-badge--evaluating {
+    background: rgba(47, 111, 109, 0.15);
+    color: var(--primary);
+}
+
+.status-badge--graded {
+    background: rgba(47, 111, 109, 0.15);
+    color: var(--success);
+}
+
+.status-badge--late {
+    background: rgba(153, 27, 27, 0.15);
+    color: var(--destructive);
+}
+
+.status-badge--success {
+    background: rgba(47, 111, 109, 0.15);
+    color: var(--success);
+}
+
+.status-badge--warning {
+    background: rgba(146, 64, 14, 0.15);
+    color: var(--warning);
+}
+
+.status-badge--critical {
+    background: rgba(153, 27, 27, 0.15);
+    color: var(--destructive);
+}

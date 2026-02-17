@@ -1,0 +1,82 @@
+/* MetricCard Component Styles */
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 1.25rem;
+    transition: all 0.15s ease;
+}
+
+.metric-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.metric-card__content {
+    position: relative;
+    z-index: 10;
+}
+
+.metric-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.metric-card__label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--foreground-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.metric-card__icon {
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    background: rgba(47, 111, 109, 0.1);
+    color: var(--primary);
+}
+
+.metric-card__body {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.metric-card__value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+}
+
+.metric-card__trend {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.125rem;
+}
+
+.metric-card__trend--positive {
+    color: var(--success);
+}
+
+.metric-card__trend--negative {
+    color: var(--destructive);
+}
+
+.metric-card__trend--neutral {
+    color: var(--foreground-muted);
+}
+
+.metric-card__trend-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOD Console - Apex Academic Intelligence</title>
+    <link rel="stylesheet" href="../../src/app/globals.css">
+    <link rel="stylesheet" href="../../src/styles/components/TopBar.css">
+    <link rel="stylesheet" href="../../src/styles/components/Sidebar.css">
+    <link rel="stylesheet" href="../../src/styles/components/MetricCard.css">
+    <script type="module" src="../js/hod-console.js"></script>
+</head>
+<body>
+    <div class="min-h-screen bg-[var(--background)]">
+        <div id="sidebar-container"></div>
+        <main class="pl-64">
+            <div id="topbar-container"></div>
+            <div class="p-6 space-y-6">
+                <!-- Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="metrics-container"></div>
+
+                <!-- 3-Column Monitor Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Critical Alerts -->
+                    <div class="rounded-xl border border-[var(--destructive)]/30 bg-[var(--card)] overflow-hidden">
+                        <div class="px-6 py-4 border-b border-[var(--border)] bg-[var(--destructive)]/10">
+                            <h2 class="font-semibold text-[var(--destructive)] flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                                Critical Alerts
+                            </h2>
+                        </div>
+                        <div class="divide-y divide-[var(--border)]" id="critical-alerts-list">
+                            <div class="p-6 text-center text-[var(--foreground-muted)]">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- At-Risk Students -->
+                    <div class="rounded-xl border border-[var(--warning)]/30 bg-[var(--card)] overflow-hidden">
+                        <div class="px-6 py-4 border-b border-[var(--border)] bg-[var(--warning)]/10">
+                            <h2 class="font-semibold text-[var(--warning)] flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+                                </svg>
+                                At-Risk Students
+                            </h2>
+                        </div>
+                        <div class="divide-y divide-[var(--border)]" id="at-risk-students-list">
+                            <div class="p-6 text-center text-[var(--foreground-muted)]">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- Top Performers -->
+                    <div class="rounded-xl border border-[var(--success)]/30 bg-[var(--card)] overflow-hidden">
+                        <div class="px-6 py-4 border-b border-[var(--border)] bg-[var(--success)]/10">
+                            <h2 class="font-semibold text-[var(--success)] flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                </svg>
+                                Top Performers
+                            </h2>
+                        </div>
+                        <div class="divide-y divide-[var(--border)]" id="top-performers-list">
+                            <div class="p-6 text-center text-[var(--foreground-muted)]">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,188 @@
+/* LoginForm Styles */
+
+.login-form-container {
+    width: 100%;
+    max-width: 28rem;
+    position: relative;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-logo-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--primary), #a78bfa);
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-subtitle {
+    color: var(--foreground-muted);
+}
+
+.login-card {
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.login-error-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    background-color: rgba(153, 27, 27, 0.1);
+    /* destructive/10 */
+    color: var(--destructive);
+    font-size: 0.875rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--foreground-muted);
+}
+
+.form-input {
+    width: 100%;
+    padding-left: 2.5rem;
+    padding-right: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--input);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    transition: all 0.15s ease;
+}
+
+.form-input::placeholder {
+    color: var(--foreground-muted);
+}
+
+.form-input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(47, 111, 109, 0.2);
+}
+
+.login-btn-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.demo-accounts {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.5);
+    /* card/50 */
+}
+
+.demo-header {
+    font-size: 0.75rem;
+    color: var(--foreground-muted);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.demo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.demo-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    transition: background-color 0.15s ease;
+    color: var(--foreground-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.demo-btn:hover {
+    background-color: var(--card-hover);
+    color: var(--foreground);
+}
+
+.role-tag {
+    font-weight: 600;
+}
+
+.role-student {
+    color: var(--primary);
+}
+
+.role-staff {
+    color: var(--success);
+}
+
+.role-hod {
+    color: var(--warning);
+}
